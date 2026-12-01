@@ -4,9 +4,9 @@ import typing
 import tomli_w
 
 try:
-    import tomllib  # ty:ignore[unresolved-import]
+    import tomllib  # ty:ignore[import-not-found]
 except ImportError:  # pragma: no cover
-    import tomli as tomllib  # ty:ignore[unresolved-import]
+    import tomli as tomllib  # ty:ignore[import-not-found]
 
 from simplefilesettings._base import BaseClass, PathLike
 
@@ -25,5 +25,5 @@ class TOMLClass(BaseClass):
     def _write(self) -> None:
         return self._write_base(self._dumper_wrapper)
 
-    class Config(BaseClass.Config):  # ty: ignore[invalid-attribute-override]
+    class Config(BaseClass.Config):  # ty: ignore[incompatible-attribute-override]
         toml_file: PathLike = os.path.join(os.getcwd(), "settings.toml")

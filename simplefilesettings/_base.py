@@ -47,7 +47,7 @@ class BaseClass(abc.ABC):
         if not hasattr(self.Config, "always_read"):
             return True
 
-        return self.Config.always_read  # pyright: ignore[reportAttributeAccessIssue]
+        return self.Config.always_read  # ty: ignore[invalid-explicit-return]
 
     def _read_base(self, loader: Loader, parsing_error: typing.Type[Exception]) -> None:
         # if the file does not exist, return an empty dict
